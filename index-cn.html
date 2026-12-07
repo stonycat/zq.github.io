@@ -240,9 +240,28 @@
       object-fit: cover;
       border-radius: 6px;
       border: 1px solid var(--border);
+      transition: width 0.24s ease, height 0.24s ease, box-shadow 0.24s ease;
+    }
+    @media (hover: hover) {
+      .pub-card:hover .pub-thumb,
+      .pub-card:focus-within .pub-thumb {
+        width: 300px;
+        height: 195px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      }
     }
     @media (max-width: 520px) {
       .pub-thumb { width: 140px; height: 95px; }
+    }
+    @media (max-width: 520px) and (hover: hover) {
+      .pub-card:hover .pub-thumb,
+      .pub-card:focus-within .pub-thumb {
+        width: 210px;
+        height: 142.5px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pub-thumb { transition: none; }
     }
 
     .pub-info { flex: 1; min-width: 0; }
@@ -494,7 +513,7 @@
 
       <!-- ── IUI 2027 - DIALECT ── -->
       <div class="pub-card">
-        <img class="pub-thumb" src="./QZ_files/paperFig/iui27-placeholder.svg" alt="IUI 2027 论文占位图">
+        <img class="pub-thumb" src="./QZ_files/paperFig/iui27-dialect.png" alt="DIALECT 意图捕获与核心场景界面">
         <div class="pub-info">
           <div class="pub-title">DIALECT: Reversing Design Convergence in LLM-Assisted UI Generation Through Situated Vocabulary Scaffolding</div>
           <div class="pub-authors">Satyam Kumar Navneet, Joydeep Chandra, <span class="me">Qian Zhu<sup title="通讯作者" aria-label="通讯作者">†</sup></span></div>
